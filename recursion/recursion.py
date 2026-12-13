@@ -410,6 +410,20 @@ def letterCasePermutations(s:str, current:str, idx:int):
         letterCasePermutations(s, current+(s[idx].upper()), idx+1)
     
 
+# generate binary strings without adjancent zeroes
+def generate_possible_Str(n, current:str):
+    if len(current) == n:
+        print(current)
+        return
+
+    if current.endswith("0"):
+        generate_possible_Str(n, current+"1")
+    else:   
+        # add zero
+        generate_possible_Str(n, current+"0")
+        generate_possible_Str(n, current+"1")
+
+
 # let's work in grid with loops and also recursion
 def visitGridLoop(arr: list[list[Any]]):
     for row in len(arr):

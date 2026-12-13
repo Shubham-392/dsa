@@ -4,6 +4,7 @@ from recursion.recursion import (
     count_generate_parantheses,
     floodFillRecursive,
     generate_parantheses,
+    generate_possible_Str,
     inplace_reverse,
     letter_combination_pn,
     letterCasePermutations,
@@ -103,3 +104,4 @@ if __name__ == "__main__":
     arr = [[1,1],[0,1]]
     print(floodFillRecursive(arr, 0, 0, 80, arr[0][0]))
     letterCasePermutations("a1b2", "", 0)
+    generate_possible_Str(3, "")
