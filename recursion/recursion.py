@@ -257,9 +257,8 @@ def permutations(arr: list[int], current: list[int], hash_arr: list[bool]):
         return
 
     for i in range(len(arr)):
-
         if i > 0 and arr[i] == arr[i - 1] and not hash_arr[i - 1]:
-                continue
+            continue
         if not hash_arr[i]:
             current.append(arr[i])
             hash_arr[i] = True
@@ -307,36 +306,39 @@ def count_generate_parantheses(n: int, open_count: int, close_count: int, curren
         left = count_generate_parantheses(n, open_count + 1, close_count, current + "(")
 
     if open_count > close_count:
-        right = count_generate_parantheses(n, open_count, close_count + 1, current + ")")
+        right = count_generate_parantheses(
+            n, open_count, close_count + 1, current + ")"
+        )
 
     return left + right
 
 
-
-def palindrome_partitioning(s:str, start:int, result:list[str]):
+def palindrome_partitioning(s: str, start: int, result: list[str]):
     if start == len(s):
         print(result)
         return
 
-
     for end in range(start, len(s)):
-        piece = s[start:end+1]
+        piece = s[start : end + 1]
         if palindrome_recurse(piece, 0, len(s) - 1):
             result.append(piece)
-            palindrome_partitioning(s, end+1, result)
+            palindrome_partitioning(s, end + 1, result)
             result.pop()
 
+
 hash_table = {
-    "2":"abc",
-    "3":"def",
-    "4":"ghi",
-    "5":"jkl",
-    "6":"mno",
-    "7":"pqrs",
-    "8":"tuv",
-    "9":"wxyz"
+    "2": "abc",
+    "3": "def",
+    "4": "ghi",
+    "5": "jkl",
+    "6": "mno",
+    "7": "pqrs",
+    "8": "tuv",
+    "9": "wxyz",
 }
-def letter_combination_pn(digit:str, start:int, current_str:str):
+
+
+def letter_combination_pn(digit: str, start: int, current_str: str):
     if not digit:
         print([])
         return
@@ -347,11 +349,11 @@ def letter_combination_pn(digit:str, start:int, current_str:str):
 
     for letter in hash_table[digit[start]]:
         # append the letter
-        
-        letter_combination_pn(digit, start+1, current_str+ letter)
+
+        letter_combination_pn(digit, start + 1, current_str + letter)
 
 
-def combination_sumIII(k:int, target:int, start:int, current_arr:list[int]):
+def combination_sumIII(k: int, target: int, start: int, current_arr: list[int]):
     if len(current_arr) == k:
         if sum(current_arr) == target:
             print(current_arr)
@@ -360,12 +362,11 @@ def combination_sumIII(k:int, target:int, start:int, current_arr:list[int]):
 
     for i in range(start, 10):
         current_arr.append(i)
-        combination_sumIII(k, target, i+1, current_arr)
+        combination_sumIII(k, target, i + 1, current_arr)
         current_arr.pop()
 
 
-
-def valid_part(part:str):
+def valid_part(part: str):
     if (int(part) > 255) or (int(part) < 0):
         return False
     if len(part) > 1:
@@ -373,8 +374,8 @@ def valid_part(part:str):
 
     return True
 
-def restoreIPAddresses(s:str, start:int, parts:list[str]):
-    
+
+def restoreIPAddresses(s: str, start: int, parts: list[str]):
 
     if len(parts) == 4:
         if start == len(s):
@@ -382,37 +383,46 @@ def restoreIPAddresses(s:str, start:int, parts:list[str]):
             return
         return
 
-
     for length in range(1, 4):
-        if (start+length) > len(s):
+        if (start + length) > len(s):
             break
-        part = s[start:start+length]
+        part = s[start : start + length]
         if valid_part(part):
             parts.append(part)
-            restoreIPAddresses(s, start+length, parts)
+            restoreIPAddresses(s, start + length, parts)
             parts.pop()
 
 
-
 # let's work in grid with loops and also recursion
-def visitGridLoop(arr:list[list[Any]]):
+def visitGridLoop(arr: list[list[Any]]):
     for row in len(arr):
         for col in len(arr[row]):
             print(arr[row][col])
 
 
-def visitGridRecursive(arr:list[list[Any]], index:int, row:int, col:int, visited:list[list[bool]], word:str):
+def visitGridRecursive(
+    arr: list[list[Any]],
+    index: int,
+    row: int,
+    col: int,
+    visited: list[list[bool]],
+    word: str,
+):
 
     if index == len(word):
         return True
 
-    if ((row < 0) or (row >= len(arr)) or (col < 0) or (col >= len(arr[0])) or visited[row][col]):
+    if (
+        (row < 0)
+        or (row >= len(arr))
+        or (col < 0)
+        or (col >= len(arr[0]))
+        or visited[row][col]
+    ):
         return False
 
     if word[index] != arr[row][col]:
         return False
-
-    
 
     print(arr[row][col], end="  |  ")
 
@@ -422,21 +432,30 @@ def visitGridRecursive(arr:list[list[Any]], index:int, row:int, col:int, visited
     # for down we have to add the row+1
     # for left we have to minus from column as col-1
     #  of right we have to plus in column as col+1
-    found1 = visitGridRecursive(arr, index + 1, row-1, col, visited, word) # up
-    found2 = visitGridRecursive(arr, index+1, row+1, col, visited, word) # down
-    found3 = visitGridRecursive(arr, index+1, row, col-1, visited, word) # left
-    found4 = visitGridRecursive(arr, index+1, row, col+1, visited, word) # right
-    found = (found1 or found2 or found3 or found4)
+    found1 = visitGridRecursive(arr, index + 1, row - 1, col, visited, word)  # up
+    found2 = visitGridRecursive(arr, index + 1, row + 1, col, visited, word)  # down
+    found3 = visitGridRecursive(arr, index + 1, row, col - 1, visited, word)  # left
+    found4 = visitGridRecursive(arr, index + 1, row, col + 1, visited, word)  # right
+    found = found1 or found2 or found3 or found4
     visited[row][col] = False
 
     return found
-    
-def RatInAMaze(arr:list[list[Any]], row:int, col:int, visited:list[list[bool]], path:str):
 
-    if ((row < 0) or (row >= len(arr)) or (col < 0) or (col >= len(arr[0])) or visited[row][col]) or (arr[row][col] == 0):
+
+def RatInAMaze(
+    arr: list[list[Any]], row: int, col: int, visited: list[list[bool]], path: str
+):
+
+    if (
+        (row < 0)
+        or (row >= len(arr))
+        or (col < 0)
+        or (col >= len(arr[0]))
+        or visited[row][col]
+    ) or (arr[row][col] == 0):
         return
 
-    if (row==len(arr)-1 and (col == len(arr[0])-1)):
+    if row == len(arr) - 1 and (col == len(arr[0]) - 1):
         print(path)
         return
 
@@ -446,27 +465,30 @@ def RatInAMaze(arr:list[list[Any]], row:int, col:int, visited:list[list[bool]], 
     # for down we have to add the row+1
     # for left we have to minus from column as col-1
     #  of right we have to plus in column as col+1
-    RatInAMaze(arr, row-1, col, visited,path+"U") # up
-    RatInAMaze(arr, row+1, col, visited,path+"D" ) # down
-    RatInAMaze(arr, row, col-1, visited,path+"L" ) # left
-    RatInAMaze(arr, row, col+1, visited, path+"R" ) # right
-    
+    RatInAMaze(arr, row - 1, col, visited, path + "U")  # up
+    RatInAMaze(arr, row + 1, col, visited, path + "D")  # down
+    RatInAMaze(arr, row, col - 1, visited, path + "L")  # left
+    RatInAMaze(arr, row, col + 1, visited, path + "R")  # right
+
     visited[row][col] = False
 
 
-def floodFillRecursive(image:list[list[int]], sr:int, sc:int, color:int, old_color:int):
-    if ((sr < 0) or (sr >= len(image)) or (sc < 0) or (sc >= len(image[0]))) or (image[sr][sc] != old_color):
+def floodFillRecursive(
+    image: list[list[int]], sr: int, sc: int, color: int, old_color: int
+):
+    if ((sr < 0) or (sr >= len(image)) or (sc < 0) or (sc >= len(image[0]))) or (
+        image[sr][sc] != old_color
+    ):
         return image
-
 
     if image[sr][sc] != color:
         # color with new color
         image[sr][sc] = color
 
-    floodFillRecursive(image, sr-1, sc, color, old_color) #up
-    floodFillRecursive(image,sr+1, sc, color, old_color)  #down
-    floodFillRecursive(image,sr, sc-1, color, old_color) # left
-    floodFillRecursive(image,sr, sc+1, color, old_color) # right
+    floodFillRecursive(image, sr - 1, sc, color, old_color)  # up
+    floodFillRecursive(image, sr + 1, sc, color, old_color)  # down
+    floodFillRecursive(image, sr, sc - 1, color, old_color)  # left
+    floodFillRecursive(image, sr, sc + 1, color, old_color)  # right
 
     return image
 
@@ -479,4 +501,37 @@ def floodfillwrapper(image, sr, sc, color):
     return floodFillRecursive(image, sr, sc, color, old_color)
 
 
-    
+# hard pruning problems
+# what is pruning?
+# -- Pruning means stopping a branch early,
+#    when you can already see it will never give a valid answer.
+# in above problems: generate parantheses is good example for pruning problem
+# nqueen have solution upto n<=27
+def nqueens(
+    n: int,
+    row: int,
+    cols: set[int],
+    down_right: set[int],
+    down_left: set[int],
+    placed: list[int],
+    result: list[list[int]],
+):
+    if row == n:  # every row has a queen
+        result.append(placed[:])
+        return
+
+    for col in range(n):
+        if col in cols or (row - col) in down_right or (row + col) in down_left:
+            continue  # attacked cell, skip (pruning)
+
+        cols.add(col)  # place the queen
+        down_right.add(row - col)
+        down_left.add(row + col)
+        placed.append(col)
+
+        nqueens(n, row + 1, cols, down_right, down_left, placed, result)
+
+        placed.pop()  # undo
+        cols.remove(col)
+        down_right.remove(row - col)
+        down_left.remove(row + col)
