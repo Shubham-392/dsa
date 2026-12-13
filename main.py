@@ -6,6 +6,7 @@ from recursion.recursion import (
     generate_parantheses,
     inplace_reverse,
     letter_combination_pn,
+    letterCasePermutations,
     natural_factorial,
     natural_fibonacci,
     natural_sum,
@@ -101,3 +102,4 @@ if __name__ == "__main__":
     RatInAMaze([[1,1],[0,1]], 0,0, [[False, False], [False, False]], "")
     arr = [[1,1],[0,1]]
     print(floodFillRecursive(arr, 0, 0, 80, arr[0][0]))
+    letterCasePermutations("a1b2", "", 0)

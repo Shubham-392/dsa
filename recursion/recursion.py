@@ -393,6 +393,23 @@ def restoreIPAddresses(s: str, start: int, parts: list[str]):
             parts.pop()
 
 
+# lettercasepermutations
+def letterCasePermutations(s:str, current:str, idx:int):
+    if idx ==len(s):
+        print(current)
+        return
+
+    if s[idx].isdigit():
+        # add to the current and jump to next index
+        letterCasePermutations(s, current+s[idx], idx+1)
+
+    else:
+        # lowercase
+        letterCasePermutations(s, current+(s[idx].lower()), idx+1)
+        # uppercase
+        letterCasePermutations(s, current+(s[idx].upper()), idx+1)
+    
+
 # let's work in grid with loops and also recursion
 def visitGridLoop(arr: list[list[Any]]):
     for row in len(arr):
